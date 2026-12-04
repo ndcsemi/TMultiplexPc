@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>TMultiplex PC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="preload">
+  <!-- ============ THANH TIÊU ĐỀ ============ -->
+  <header id="titlebar">
+    <img src="assets/icon-small.png" alt="">
+    <span class="tb-name">TMultiplex PC</span>
+  </header>
+
+  <div id="app">
+    <!-- Đầu trang -->
+    <section class="hero">
+      <img src="assets/icon-small.png" class="hero-logo" alt="">
+      <div class="hero-text">
+        <div class="hero-title">TMultiplex <span class="chip">Telegram PC</span></div>
+        <div class="hero-sub">by nDcSemi · mỗi tài khoản một Telegram Desktop riêng</div>
+      </div>
+      <span id="totalRunning" class="running-pill"></span>
+    </section>
+
+    <!-- Thông báo (chưa tìm thấy Telegram Desktop) -->
+    <div id="banner" class="banner">
+      <div class="banner-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16" r=".6" fill="currentColor"/></svg></div>
+      <div id="bannerText" class="banner-text"></div>
+      <button id="bannerBtn" class="btn small primary"></button>
+    </div>
+
+    <!-- Danh sách -->
+    <div class="scroll">
+      <div class="sb-label"><span>TÀI KHOẢN CHÍNH</span></div>
+      <div id="mainList"></div>
+
+      <div class="sb-label"><span>TÀI KHOẢN PHỤ</span><span id="accCount"></span></div>
+      <div id="accounts"></div>
+      <div id="empty" class="empty">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+        <div class="empty-title">Chưa có tài khoản phụ nào</div>
+        <div class="empty-sub">Bấm “Thêm tài khoản Telegram” ở dưới để bắt đầu.</div>
+      </div>
+    </div>
+
+    <!-- Thanh dưới -->
+    <footer class="foot">
+      <button id="addBtn" class="btn primary wide">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Thêm tài khoản Telegram
+      </button>
+      <div class="foot-row">
+        <button id="openAllBtn" class="btn soft">Mở tất cả tài khoản phụ</button>
+        <button id="settingsBtn" class="btn soft icon-only">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="tip"></div>
+
+  <div id="menu">
+    <div class="mi" data-act="open">Mở Telegram</div>
+    <div class="mi" data-act="close" id="miClose">Đóng Telegram này</div>
+    <div class="mi" data-act="rename">Đổi tên</div>
+    <div class="mi" data-act="avatar">Đổi ảnh đại diện…</div>
+    <div class="mi" data-act="noavatar" id="miNoAvatar">Bỏ ảnh đại diện</div>
+    <div class="mi" data-act="proxy">Gắn proxy…</div>
+    <div class="mi" data-act="folder">Mở thư mục dữ liệu</div>
+    <div class="sep"></div>
+    <div class="mi danger" data-act="remove">Xoá tài khoản</div>
+  </div>
+
+  <!-- Hộp thoại proxy -->
+  <div id="proxyBg">
+    <div id="proxyModal">
+      <h2 id="pxTitle">Gắn proxy</h2>
+      <p class="px-intro">App sẽ gửi proxy vào Telegram của tài khoản này. Telegram hiện hộp thoại hỏi, bạn bấm <b>“Enable / Bật”</b> để dùng.</p>
+      <div class="seg" id="pxType">
+        <button data-v="socks5">SOCKS5</button>
+        <button data-v="mtproto">MTProto</button>
+      </div>
+      <label class="fld">Dán nhanh
+        <input id="pxPaste" placeholder="vd: 1.2.3.4:1080:user:pass  hoặc link tg://proxy?…" spellcheck="false">
+      </label>
+      <div class="row2">
+        <label class="fld grow">Địa chỉ<input id="pxHost" placeholder="1.2.3.4" spellcheck="false"></label>
+        <label class="fld port">Cổng<input id="pxPort" placeholder="1080" inputmode="numeric"></label>
+      </div>
+      <div class="row2" id="pxAuth">
+        <label class="fld grow">Tài khoản<input id="pxUser" placeholder="không bắt buộc" spellcheck="false"></label>
+        <label class="fld grow">Mật khẩu<input id="pxPass" type="password" placeholder="không bắt buộc"></label>
+      </div>
+      <label class="fld" id="pxSecretWrap">Secret<input id="pxSecret" placeholder="vd: ee1234abcd…" spellcheck="false"></label>
+      <div id="pxErr"></div>
+      <div class="actions">
+        <button id="pxCancel" class="btn ghost">Huỷ</button>
+        <button id="pxOk" class="btn primary">Gửi vào Telegram</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalBg">
+    <div id="modal">
+      <h2 id="mTitle"></h2>
+      <p id="mText"></p>
+      <input id="mInput" type="text" maxlength="40" spellcheck="false">
+      <div class="actions">
+        <button id="mCancel" class="btn ghost">Huỷ</button>
+        <button id="mOk" class="btn primary">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="busy">
+    <div class="busy-box">
+      <div class="spinner"></div>
+      <div id="busyText"></div>
+      <div class="busy-hint" id="busyHint"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

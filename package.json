@@ -1,0 +1,32 @@
+{
+  "name": "tmultiplex-pc",
+  "productName": "TMultiplex PC",
+  "version": "1.0.0",
+  "description": "TMultiplex PC – dùng nhiều tài khoản Telegram Desktop trên một máy tính",
+  "main": "main.js",
+  "author": "nDcSemi",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.0"
+  },
+  "build": {
+    "appId": "vn.ndcsemi.tmultiplex.pc",
+    "productName": "TMultiplex PC",
+    "copyright": "© nDcSemi",
+    "directories": { "buildResources": "build", "output": "dist" },
+    "files": ["main.js", "preload.js", "index.html", "style.css", "renderer.js", "assets/**"],
+    "win": { "target": "nsis", "icon": "build/icon.ico" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TMultiplex PC",
+      "artifactName": "TMultiplex-PC-Setup.exe"
+    }
+  }
+}
